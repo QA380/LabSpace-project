@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabSpace</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314342b'/><path d='M8 10l6 6-6 6M16 22h8' stroke='%23b8f34a' stroke-width='3' fill='none'/></svg>">
+  <link rel="stylesheet" href="/static/xterm/xterm.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><span aria-hidden="true">&gt;_</span> LabSpace</a>
+    <div id="account" hidden><span id="name"></span> <button id="sign-out" class="quiet">Sign out</button></div>
+  </header>
+
+  <p id="notice" role="status" hidden></p>
+
+  <main>
+    <section id="sign-in" hidden>
+      <h1>Your own Linux lab,<br>one click away</h1>
+      <p class="lead">Practise in a private terminal in your browser. Nothing to install, and nothing you can break.</p>
+      <a id="github" class="button" href="/login/github">Sign in with GitHub</a>
+      <p id="no-github" class="hint">GitHub sign-in isn't set up yet.</p>
+      <div id="demo">
+        <p class="hint">Demo mode is on. Sign in as a test student:</p>
+        <div id="students"></div>
+      </div>
+    </section>
+
+    <section id="choose" hidden>
+      <h1>Choose a lab</h1>
+      <p class="lead">You can have one lab at a time. It's deleted with its files when time runs out.</p>
+      <div id="labs"></div>
+    </section>
+
+    <section id="starting" hidden>
+      <h1>Starting your lab</h1>
+      <p class="lead">Kubernetes is preparing a container for you. This usually takes a few seconds.</p>
+      <div class="working" aria-hidden="true"></div>
+      <p class="hint"><button class="end">Cancel and delete this lab</button></p>
+    </section>
+
+    <section id="lab" hidden>
+      <div class="lab-bar">
+        <h1 id="lab-title"></h1>
+        <span id="connection" role="status"></span>
+        <span id="time" role="timer"></span>
+        <button class="end">End lab</button>
+      </div>
+      <div class="time-track" aria-hidden="true"><div id="time-bar"></div></div>
+      <div id="screen"><div id="terminal"></div></div>
+    </section>
+  </main>
+
+  <script src="/static/xterm/xterm.js"></script>
+  <script src="/static/xterm/addon-fit.js"></script>
+  <script src="/static/page.js"></script>
+</body>
+</html>

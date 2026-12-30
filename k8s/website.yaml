@@ -1,0 +1,103 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: labspace
+---
+# The website's identity in Kubernetes
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: website
+  namespace: labspace
+---
+# What the website may do, and only in the "labs" namespace
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: manage-labs
+  namespace: labs
+rules:
+  - apiGroups: [batch]
+    resources: [jobs]
+    verbs: [get, create, delete]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [list]
+  - apiGroups: [""]
+    resources: [pods/exec]  # connecting to a lab's terminal
+    verbs: [get, create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: website-manages-labs
+  namespace: labs
+subjects:
+  - kind: ServiceAccount
+    name: website
+    namespace: labspace
+roleRef:
+  kind: Role
+  name: manage-labs
+  apiGroup: rbac.authorization.k8s.io
+---
+# Two copies of the website, so one can fail or be updated while the other keeps working
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: website
+  namespace: labspace
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: website }
+  template:
+    metadata:
+      labels: { app: website }
+    spec:
+      serviceAccountName: website
+      terminationGracePeriodSeconds: 10
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: website
+          image: labspace/website:1
+          imagePullPolicy: Never  # built on this Mac by start.sh
+          ports:
+            - containerPort: 8000
+          env:
+            - name: SITE
+              value: http://localhost:8090
+          envFrom:
+            - secretRef: { name: website }  # made from the .env file by start.sh
+          lifecycle:
+            preStop:
+              sleep: { seconds: 4 }  # keep answering while Kubernetes takes this copy off the list
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            initialDelaySeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+# One address for both copies. start.sh connects http://localhost:8090 to port 30090.
+apiVersion: v1
+kind: Service
+metadata:
+  name: website
+  namespace: labspace
+spec:
+  type: NodePort
+  selector: { app: website }
+  ports:
+    - port: 80
+      targetPort: 8000
+      nodePort: 30090

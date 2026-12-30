@@ -1,0 +1,6 @@
+09:00:01 INFO  server started
+09:02:17 INFO  user signed in
+09:05:44 ERROR disk almost full
+09:06:02 INFO  old files removed
+09:11:30 ERROR connection to database lost
+09:11:35 INFO  connection restored

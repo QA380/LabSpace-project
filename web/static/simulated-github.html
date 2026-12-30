@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulated GitHub sign-in</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><span class="brand">Simulated GitHub sign-in</span></header>
+  <p id="notice">This is a practice page on this computer. It isn't GitHub, and no account is used.</p>
+  <main>
+    <section>
+      <h1>Allow LabSpace to know who you are?</h1>
+      <p class="lead">With the real sign-in, GitHub asks this on its own site. LabSpace would see your public profile, never your password.</p>
+      <a id="allow" class="button" href="/">Allow</a>
+      <p class="hint"><a href="/">Cancel</a></p>
+    </section>
+  </main>
+  <script>
+    // Go back the way GitHub does: with a code, and the same state value LabSpace sent.
+    const state = new URLSearchParams(location.search).get("state") || "";
+    document.getElementById("allow").href = "/callback/github?" + new URLSearchParams({ code: "simulated", state });
+  </script>
+</body>
+</html>

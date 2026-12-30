@@ -1,0 +1,30 @@
+# Where the students' labs live, and the rules every lab has to follow.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: labs
+  labels:
+    # Kubernetes refuses any container here that runs as root or asks for special powers.
+    pod-security.kubernetes.io/enforce: restricted
+---
+# At most 8 labs at once. The two extra pods leave room for replacing a crashed lab.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: labs
+  namespace: labs
+spec:
+  hard:
+    count/jobs.batch: "8"
+    pods: "10"
+    limits.memory: 2560Mi
+---
+# No traffic in or out: labs can't reach each other, the website, or the internet.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: no-network
+  namespace: labs
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]

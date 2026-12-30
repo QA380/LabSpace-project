@@ -1,0 +1,11 @@
+Welcome to your Python lab. It is yours alone, so nothing here can break anyone else's.
+
+Try these:
+
+  python hello.py      run a program
+  python guess.py      play a game
+  python count.py      count until you press Ctrl+C
+  nano hello.py        change the program (Ctrl+O saves, Ctrl+X leaves)
+  python               type Python directly (exit() leaves)
+
+Everything is deleted when your time runs out.

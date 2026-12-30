@@ -1,0 +1,13 @@
+Welcome to your Linux lab. It is yours alone, so nothing here can break anyone else's.
+
+Try these:
+
+  ls                             list the files here
+  cat practice/animals.txt       show a file
+  sort practice/animals.txt      show it in order
+  grep ERROR practice/server.log find the problems in a log
+  tree                           draw the folders
+  nano notes.txt                 write a file (Ctrl+O saves, Ctrl+X leaves)
+  ps aux                         see what is running
+
+Everything is deleted when your time runs out.

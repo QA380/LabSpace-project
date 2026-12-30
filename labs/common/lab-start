@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs once when a lab starts: fill the empty home folder, then stay alive so students can connect.
+set -e
+if [ ! -e "$HOME/.lab-ready" ]; then
+  cp -r /opt/starter/. "$HOME/"
+  touch "$HOME/.lab-ready"
+fi
+exec sleep infinity
