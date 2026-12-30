@@ -1,11 +1,8 @@
 # LabSpace
-
-## 👤 Submitted by
-
 | | |
 | --- | --- |
-| **Name** | `WRITE YOUR NAME HERE` |
-| **Student ID** | `WRITE YOUR STUDENT ID HERE` |
+| **Name** | `郭愛文` |
+| **Student ID** | `S14350701` |
 
 ---
 
